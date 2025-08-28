@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death Prediction Calculator</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images.jpg') no-repeat center center;
+            background-size: cover;
+            filter: blur(8px);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            border: 2px solid #ff4444;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 2.5em;
+            color: #ff4444;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin: 0;
+        }
+
+        .logo p {
+            color: #ccc;
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff4444;
+            border-radius: 5px;
+            background: #333;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            color: #fff;
+        }
+
+        input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        button {
+            background: #ff4444;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #ff0000;
+        }
+
+        .result {
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        .result h2 {
+            color: #ff4444;
+            margin-bottom: 20px;
+        }
+
+        .prediction-image {
+            max-width: 300px;
+            max-height: 300px;
+            margin: 20px auto;
+            border: 3px solid #ff4444;
+            border-radius: 10px;
+        }
+
+        .death-stats {
+            background: #333;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .death-stats p {
+            margin: 5px 0;
+            color: #fff;
+        }
+
+        .highlight {
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>☠️ Death Predictor 3000 ☠️</h1>
+            <p>Discover your inevitable fate... if you dare!</p>
+        </div>
+
+        <form id="deathForm">
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="age">Your Age:</label>
+                <input type="number" id="age" name="age" min="1" max="120" required placeholder="Enter your age">
+            </div>
+
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="gender" value="male" required> Male
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="female"> Female
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="other"> Other
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="food">Favorite Food:</label>
+                <select id="food" name="food" required>
+                    <option value="">Select your favorite food</option>
+                    <option value="pizza">Pizza 🍕</option>
+                    <option value="burger">Burger 🍔</option>
+                    <option value="sushi">Sushi 🍣</option>
+                    <option value="salad">Salad 🥗</option>
+                    <option value="icecream">Ice Cream 🍦</option>
+                    <option value="chocolate">Chocolate 🍫</option>
+                    <option value="steak">Steak 🥩</option>
+                    <option value="tacos">Tacos 🌮</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="locality">Your Locality:</label>
+                <input type="text" id="locality" name="locality" required placeholder="Enter your city/town">
+            </div>
+
+            <button type="button" onclick="predictDeath()">Predict My Death! 💀</button>
+        </form>
+
+        <div class="result" id="result">
+            <h2>Your Death Prediction Results</h2>
+            <div class="death-stats">
+                <p>Name: <span class="highlight" id="resultName"></span></p>
+                <p>Age: <span class="highlight" id="resultAge"></span> years</p>
+                <p>Time until death: <span class="highlight" id="deathTime"></span></p>
+                <p>Cause of death: <span class="highlight" id="deathCause"></span></p>
+            </div>
+            <img class="prediction-image" id="predictionImage" src="" alt="Death Prediction">
+            <p id="deathMessage"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>⚠️ Disclaimer: This is just for fun! Death prediction is not real science. Enjoy life! ⚠️</p>
+    </footer>
+
+    <script>
+        function predictDeath() {
+            // Get form values
+            const name = document.getElementById('name').value;
+            const age = parseInt(document.getElementById('age').value);
+            const gender = document.querySelector('input[name="gender"]:checked')?.value;
+            const food = document.getElementById('food').value;
+            const locality = document.getElementById('locality').value;
+
+            // Validate inputs
+            if (!name || !age || !gender || !food || !locality) {
+                alert('Please fill out all fields!');
+                return;
+            }
+
+            // Calculate death prediction (random but weighted by age)
+            const baseYears = Math.max(80 - age, 1); // Base life expectancy
+            const randomFactor = Math.random() * 40 - 20; // ±20 years randomness
+            const foodFactor = getFoodRiskFactor(food);
+            const yearsUntilDeath = Math.max(1, Math.round(baseYears + randomFactor + foodFactor));
+
+            // Determine cause of death
+            const causes = [
+                "Spontaneous combustion",
+                "Alien abduction gone wrong",
+                "Tripping over a cat",
+                "Laughing too hard at a bad joke",
+                "Eating too much " + (food === 'pizza' ? 'pizza' : food),
+                "Forgetting to breathe",
+                "Attacked by squirrels",
+                "Winning the lottery (shock)",
+                "Trying to pet a wild bear",
+                "Time travel paradox"
+            ];
+            const cause = causes[Math.floor(Math.random() * causes.length)];
+
+            // Display results
+            document.getElementById('resultName').textContent = name;
+            document.getElementById('resultAge').textContent = age;
+            document.getElementById('deathTime').textContent = yearsUntilDeath + " years";
+            document.getElementById('deathCause').textContent = cause;
+
+            // Show appropriate image based on prediction (SWAPPED as requested)
+            const imageElement = document.getElementById('predictionImage');
+            if (yearsUntilDeath < 10) {
+                // Death predicted in less than 10 years - show smile image
+                imageElement.src = 'youre-going-to-die-smile.gif';
+                document.getElementById('deathMessage').textContent = 
+                    "😊 You're going to die soon... but at least you're smiling about it! 😊";
+            } else {
+                // Death predicted in more than 10 years - show serious image
+                imageElement.src = 'you-can-kill-me-stiles-stilinski.gif';
+                document.getElementById('deathMessage').textContent = 
+                    "☠️ You've got time, but death is still coming for you eventually! ☠️";
+            }
+
+            // Show result section
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function getFoodRiskFactor(food) {
+            const riskFactors = {
+                'pizza': -2,    // Pizza lovers live longer (probably)
+                'burger': 5,    // Burgers are risky
+                'sushi': -3,    // Sushi is healthy
+                'salad': -5,    // Very healthy
+                'icecream': 3,  // Sugar risk
+                'chocolate': 2, // Moderation is key
+                'steak': 4,     // Red meat risk
+                'tacos': 0      // Neutral
+            };
+            return riskFactors[food] || 0;
+        }
+    </script>
+</body>
+</html>
